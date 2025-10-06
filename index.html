@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاضلة الفرز للسنة التحضيرية 2025-2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-content">
+            <div class="header-right">
+                <img src="aaa.jpeg" alt="شعار الوزارة" class="logo">
+                <div class="header-title">
+                    <h1>وزارة التعليم العالي و البحث العلمي</h1>
+                    <p>مفاضلة الفرز للعام 2025-2026م</p>
+                </div>
+            </div>
+            <div class="header-left">
+                <div id="notifications-icon" class="icon-button">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-dot" style="display: none;"></span>
+                </div>
+                <div id="steps-icon" class="icon-button">
+                    <i class="fas fa-list-ol"></i>
+                </div>
+                <div id="theme-toggle" class="icon-button">
+                    <i class="fas fa-moon"></i>
+                </div>
+                 <div id="menu-button" class="icon-button">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="side-nav" class="side-nav">
+        <a href="#" class="close-btn" id="close-nav-btn">&times;</a>
+        <a href="#" class="nav-link" data-page="welcomePage">الرئيسية</a>
+        <a href="#" class="nav-link" data-page="page1">الحصول على رمز التقدم</a>
+        <a href="#" class="nav-link" data-page="page2">معلومات الطالب</a>
+        <a href="#" class="nav-link" data-page="page3">دفع الرسوم</a>
+        <a href="#" class="nav-link" data-page="page4">إدخال الرغبات</a>
+        <a href="#" class="nav-link" data-page="page5">بطاقة المفاضلة</a>
+        <a href="#" class="nav-link" data-page="page6">النتائج</a>
+    </nav>
+
+
+    <main class="main-content">
+        <div class="background-image"></div>
+        
+        <section id="welcomePage" class="page active">
+            <div class="welcome-container fade-in">
+                <h2>أهلاً بك في موقع مفاضلة الفرز للسنة التحضيرية 2025-2026</h2>
+                <p>عزيزي الطالب، يمكنك من خلال هذا الموقع التقدّم لمفاضلة الفرز، مراجعة بياناتك، مشاهدة نتائج المواد والمعدلات، دفع رسوم المفاضلة، وإدخال رغباتك بطريقة سهلة وآمنة.</p>
+                <div class="form-container">
+                    <h3>تسجيل الدخول</h3>
+                    <input type="email" placeholder="البريد الإلكتروني" class="input-field">
+                    <input type="password" placeholder="كلمة السر" class="input-field">
+                    <button class="btn">تسجيل الدخول</button>
+                    <button class="btn btn-secondary" id="showCreateAccountBtn">إنشاء حساب جديد</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="createAccountPage" class="page">
+             <div class="form-container fade-in">
+                <h3>إنشاء حساب جديد</h3>
+                <input type="email" id="signup-email" placeholder="أدخل البريد الإلكتروني" class="input-field">
+                <input type="password" id="signup-password" placeholder="أدخل كلمة السر" class="input-field">
+                <input type="password" id="signup-confirm-password" placeholder="أكّد كلمة السر" class="input-field">
+                <button class="btn" id="createAccountBtn">إنشاء حساب</button>
+                <div id="verification-section" style="display: none; margin-top: 20px;">
+                    <p>تم إرسال رمز التوثيق إلى بريدك الإلكتروني. الرجاء إدخاله أدناه.</p>
+                    <input type="text" id="verification-code" placeholder="رمز التوثيق" class="input-field">
+                    <button class="btn" id="verifyAccountBtn">توثيق والانتقال</button>
+                </div>
+                 <button class="btn btn-tertiary btn-prev" data-target="welcomePage">السابق</button>
+            </div>
+        </section>
+
+        <section id="page1" class="page">
+            <div class="container fade-in">
+                <h2>الحصول على رمز التقدم للمفاضلة</h2>
+                <div class="form-group">
+                    <label for="examNumberInput">أدخل الرقم الامتحاني:</label>
+                    <div class="search-container">
+                        <input type="number" id="examNumberInput" class="input-field" placeholder="جزء من الرقم أو الرقم كاملاً">
+                        <button id="searchStudentBtn" class="btn"><i class="fas fa-search"></i> بحث</button>
+                    </div>
+                </div>
+                <div id="studentCard" class="student-card" style="display: none;"></div>
+                <div id="studentDetails" class="student-details" style="display: none;"></div>
+                <div id="personalInfoForm" class="personal-info-form" style="display: none;">
+                    <h3>الرجاء إدخال البيانات التالية بدقة:</h3>
+                    <div class="form-grid">
+                        <input type="tel" id="mobileNumber" placeholder="رقم الجوال" class="input-field">
+                        <input type="tel" id="phoneNumber" placeholder="رقم الهاتف" class="input-field">
+                        <input type="text" id="address" placeholder="العنوان" class="input-field">
+                        <select id="birthDay" class="input-field"></select>
+                        <select id="birthMonth" class="input-field"></select>
+                        <select id="birthYear" class="input-field"></select>
+                    </div>
+                     <button class="btn" id="generateCodeBtn">توليد رمز التقدم</button>
+                </div>
+                <div id="applicationCodeSection" style="display:none;" class="application-code-section">
+                    <h4>رمز التقدم الخاص بك هو:</h4>
+                    <div id="applicationCodeDisplay" class="code-display"></div>
+                    <button id="copyCodeBtn" class="btn btn-secondary"><i class="fas fa-copy"></i> نسخ الرمز</button>
+                    <p class="note">ملاحظة: احتفظ برمز التقدم لأنه يلزمك للمراحل التالية.</p>
+                </div>
+                <div class="page-nav">
+                    <button class="btn btn-tertiary btn-prev" data-target="createAccountPage">السابق</button>
+                    <button class="btn btn-next" data-target="page2">التالي</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page2" class="page">
+             <div class="container fade-in">
+                <h2>معلومات الطالب الأكاديمية</h2>
+                 <div class="login-form">
+                    <input type="text" id="p2_appCode" placeholder="رمز التقدم للمفاضلة" class="input-field">
+                    <input type="number" id="p2_examNum" placeholder="الرقم الامتحاني" class="input-field">
+                    <button id="p2_loginBtn" class="btn">عرض البيانات</button>
+                </div>
+                <div id="p2_studentData" style="display:none;">
+                    <h3 id="p2_studentName"></h3>
+                    <h4>نتائج المواد</h4>
+                    <div class="table-responsive">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>المادة</th>
+                                    <th>الدرجة</th>
+                                    <th>كتابةً</th>
+                                    <th>النتيجة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradesTableBody"></tbody>
+                        </table>
+                    </div>
+                    <h4>معدل الشهادة الثانوية</h4>
+                     <div class="table-responsive">
+                        <table class="results-table">
+                            <tbody id="secondaryCertTableBody"></tbody>
+                        </table>
+                    </div>
+                     <h4>المعدلات النهائية</h4>
+                    <div class="table-responsive">
+                        <table class="results-table">
+                            <tbody id="averagesTableBody"></tbody>
+                        </table>
+                    </div>
+                     <p class="note">ملاحظة: إذا كان هناك أي خطأ في البيانات، يرجى مراجعة أقرب مركز دعم.</p>
+                </div>
+                <div class="page-nav">
+                     <button class="btn btn-tertiary btn-prev" data-target="page1">السابق</button>
+                    <button class="btn btn-next" data-target="page3">التالي</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page3" class="page">
+            <div class="container fade-in">
+                <h2>رسوم المفاضلة</h2>
+                <div class="form-group">
+                    <label for="p3_appCode">أدخل رمز التقدم للمفاضلة:</label>
+                    <div class="search-container">
+                        <input type="text" id="p3_appCode" class="input-field" placeholder="رمز التقدم">
+                        <button id="p3_queryBtn" class="btn"><i class="fas fa-search"></i> استعلام</button>
+                    </div>
+                </div>
+                <div id="p3_paymentInfo" class="payment-info" style="display:none;">
+                    <div id="p3_studentInfo"></div>
+                    <h4>رمز الدفع الخاص بك هو:</h4>
+                    <div id="paymentCodeDisplay" class="code-display"></div>
+                    <p class="note">الرسوم للمفاضلة هي 15000 ليرة سورية. يمكنك الدفع إلكترونياً أو في أي بنك معتمد.</p>
+                    <button id="confirmPaymentBtn" class="btn">تأكيد عملية الدفع</button>
+                </div>
+                <div class="page-nav">
+                     <button class="btn btn-tertiary btn-prev" data-target="page2">السابق</button>
+                    <button class="btn btn-next" data-target="page4">التالي</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page4" class="page">
+            <div class="container fade-in">
+                <h2>إدخال الرغبات</h2>
+                <div class="form-group">
+                    <label for="p4_appCode">أدخل رمز التقدم للمفاضلة:</label>
+                    <div class="search-container">
+                        <input type="text" id="p4_appCode" class="input-field" placeholder="رمز التقدم">
+                        <button id="p4_loginBtn" class="btn">تسجيل الدخول</button>
+                    </div>
+                </div>
+                <div id="p4_desiresSection" style="display:none;">
+                    <h3 id="p4_studentName"></h3>
+                    <div class="desire-selection">
+                        <select id="desiresDropdown" class="input-field"></select>
+                        <button id="addDesireBtn" class="btn"><i class="fas fa-plus"></i> إضافة رغبة</button>
+                    </div>
+                    <p class="note">يمكنك اختيار 5 رغبات على الأقل و 25 رغبة على الأكثر.</p>
+                     <div class="table-responsive">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>الرغبة</th>
+                                    <th>المدينة</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="selectedDesiresTable"></tbody>
+                        </table>
+                    </div>
+                    <button id="confirmDesiresBtn" class="btn">تأكيد الرغبات</button>
+                </div>
+                 <div class="page-nav">
+                    <button class="btn btn-tertiary btn-prev" data-target="page3">السابق</button>
+                    <button class="btn btn-next" data-target="page5">التالي</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page5" class="page">
+            <div class="container fade-in">
+                <h2>طباعة بطاقة المفاضلة</h2>
+                <p>من هنا يمكنك طباعة بطاقتك الشخصية للمفاضلة أو عرض بطاقة شؤون الطلبة (للموظفين فقط).</p>
+                <div class="button-group">
+                     <button id="printStudentCardBtn" class="btn"><i class="fas fa-print"></i> طباعة بطاقة الطالب</button>
+                    <button id="showAffairsCardBtn" class="btn btn-secondary"><i class="fas fa-user-shield"></i> بطاقة شؤون الطلبة</button>
+                </div>
+                 <div class="page-nav">
+                    <button class="btn btn-tertiary btn-prev" data-target="page4">السابق</button>
+                    <button class="btn btn-next" data-target="page6">التالي</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page6" class="page">
+             <div class="container fade-in">
+                <h2>نتائج المفاضلة</h2>
+                <div class="login-form">
+                    <input type="text" id="p6_appCode" placeholder="رمز التقدم للمفاضلة" class="input-field">
+                    <input type="number" id="p6_examNum" placeholder="الرقم الامتحاني" class="input-field">
+                    <button id="p6_showResultBtn" class="btn">إظهار النتيجة</button>
+                </div>
+                 <div class="page-nav">
+                    <button class="btn btn-tertiary btn-prev" data-target="page5">السابق</button>
+                    <button id="finalPrintBtn" class="btn" style="display:none;">طباعة نهائية لملف الطالب</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="site-footer">
+        <p>صمم بواسطة wadood</p>
+    </footer>
+
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal-btn">&times;</span>
+            <div id="modal-icon"></div>
+            <p id="modal-message"></p>
+        </div>
+    </div>
+    
+    <div id="stepsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal-btn">&times;</span>
+            <h2>خطوات التسجيل على المفاضلة</h2>
+            <ol class="steps-list">
+                <li>إنشاء حساب جديد وتوثيقه عبر البريد الإلكتروني.</li>
+                <li>البحث عن اسمك باستخدام الرقم الامتحاني.</li>
+                <li>إدخال بياناتك الشخصية وتوليد رمز التقدم للمفاضلة.</li>
+                <li>الاطلاع على علاماتك ومعدلاتك.</li>
+                <li>دفع رسوم المفاضلة والحصول على رمز الدفع.</li>
+                <li>إدخال رغباتك وتثبيتها.</li>
+                <li>طباعة بطاقة المفاضلة الخاصة بك.</li>
+                <li>الاستعلام عن النتائج النهائية عند صدورها.</li>
+            </ol>
+        </div>
+    </div>
+    
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal-btn">&times;</span>
+            <h2>الإشعارات</h2>
+            <ul id="notificationsList" class="notifications-list">
+                <li>لا توجد إشعارات جديدة.</li>
+            </ul>
+        </div>
+    </div>
+
+     <div id="affairsLoginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal-btn">&times;</span>
+            <h2>تسجيل دخول موظف شؤون الطلبة</h2>
+            <input type="text" id="affairsSerial" class="input-field" placeholder="الرقم التسلسلي">
+            <input type="text" id="affairsNationalId" class="input-field" placeholder="الرقم الوطني">
+            <button id="affairsLoginBtn" class="btn">دخول</button>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
